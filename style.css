@@ -25,13 +25,13 @@ body {
 .page {
     max-width: 780px;
     margin: 0 auto;
-    padding: 1.5rem 1rem 3rem;
+    padding: 1rem 1rem 2rem;
 }
 
 /* Шапка */
 .page-header {
-    padding: 2rem 1.75rem;
-    margin-bottom: 1rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 0.75rem;
     color: #fff;
     background: linear-gradient(135deg, var(--accent-dark), var(--accent));
     border-radius: 1rem;
@@ -48,19 +48,20 @@ body {
 
 h1 {
     margin: 0;
-    font-size: 2rem;
+    font-size: 1.7rem;
     font-weight: 700;
 }
 
 .subtitle {
-    margin: 0.4rem 0 0;
+    margin: 0.25rem 0 0;
+    font-size: 0.95rem;
     opacity: 0.9;
 }
 
 /* Рядок стану завантаження моделі */
 .status {
-    margin: 0 0 1rem;
-    padding: 0.6rem 1rem;
+    margin: 0 0 0.75rem;
+    padding: 0.45rem 0.9rem;
     font-size: 0.9rem;
     color: var(--accent-dark);
     background: var(--accent-light);
@@ -70,8 +71,8 @@ h1 {
 
 /* Картки */
 .card {
-    margin-bottom: 1rem;
-    padding: 1.5rem;
+    margin-bottom: 0.75rem;
+    padding: 1.1rem 1.25rem;
     background: #fff;
     border: 1px solid var(--border);
     border-radius: 1rem;
@@ -79,8 +80,8 @@ h1 {
 }
 
 h2 {
-    margin: 0 0 1rem;
-    font-size: 1.25rem;
+    margin: 0 0 0.75rem;
+    font-size: 1.1rem;
     color: var(--accent-dark);
 }
 
@@ -97,7 +98,7 @@ textarea,
 input,
 select {
     width: 100%;
-    padding: 0.6rem 0.75rem;
+    padding: 0.4rem 0.7rem;
     font: inherit;
     color: var(--text);
     background: #fafcfc;
@@ -107,7 +108,7 @@ select {
 }
 
 textarea {
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
     resize: vertical;
 }
 
@@ -123,8 +124,8 @@ select:focus {
 .params {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 1rem;
-    margin-bottom: 1.25rem;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
 }
 
 .align-end {
@@ -134,7 +135,7 @@ select:focus {
 
 /* Кнопки */
 .btn {
-    padding: 0.65rem 1.4rem;
+    padding: 0.5rem 1.2rem;
     font: inherit;
     font-weight: 600;
     color: #fff;
@@ -171,8 +172,8 @@ select:focus {
 .suggestions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1.25rem;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
 }
 
 .chip {
@@ -193,15 +194,15 @@ select:focus {
 }
 
 .info {
-    margin: 0.75rem 0 0;
+    margin: 0.5rem 0 0;
     font-size: 0.85rem;
     color: var(--muted);
 }
 
 /* Блок зі згенерованим текстом із збереженням переносів рядків */
 .result-box {
-    min-height: 5rem;
-    padding: 1rem;
+    min-height: 4rem;
+    padding: 0.75rem 1rem;
     line-height: 1.7;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
