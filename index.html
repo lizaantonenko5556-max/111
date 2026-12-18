@@ -4,53 +4,61 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Автозавершення тексту | Лабораторна робота №7</title>
-    <!-- Локальний Bootstrap без залежності від зовнішніх CDN -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="container py-4">
-        <h1 class="h3 mb-2">Автозавершення тексту (N-грами)</h1>
-        <p id="status" class="text-muted small mb-3">Завантаження моделі...</p>
+    <main class="page">
+        <header class="page-header">
+            <p class="eyebrow">Лабораторна робота №7</p>
+            <h1>Автозавершення тексту</h1>
+            <p class="subtitle">N-грамна модель мови · корпус української художньої літератури</p>
+        </header>
 
-        <!-- Поле для введення тексту користувачем -->
-        <label for="textInput" class="form-label">Введіть початок фрази:</label>
-        <textarea id="textInput" rows="3" class="form-control mb-3"
-            placeholder="Наприклад: він не міг"></textarea>
+        <p id="status" class="status">Завантаження моделі...</p>
 
-        <!-- Параметри моделі -->
-        <div class="row g-3 mb-3">
-            <div class="col-sm-4">
-                <label for="orderSelect" class="form-label">Порядок N-грам</label>
-                <select id="orderSelect" class="form-select" disabled></select>
-            </div>
-            <div class="col-sm-4">
-                <label for="kInput" class="form-label">Згладжування k</label>
-                <input id="kInput" type="number" class="form-control" value="0.01" min="0" step="any">
-            </div>
-            <div class="col-sm-4">
-                <label for="prefixInput" class="form-label">Початок слова (необов'язково)</label>
-                <input id="prefixInput" type="text" class="form-control">
-            </div>
-        </div>
+        <!-- Блок автозавершення -->
+        <section class="card">
+            <h2>Автозавершення</h2>
 
-        <button id="suggestBtn" class="btn btn-primary mb-3" disabled>Запропонувати</button>
+            <label for="textInput">Введіть початок фрази</label>
+            <textarea id="textInput" rows="3" placeholder="Наприклад: він не міг"></textarea>
 
-        <!-- Підказки: кожна є кнопкою, що додає слово до тексту -->
-        <div id="suggestions" class="d-flex flex-wrap gap-2 mb-2"></div>
-        <p id="info" class="text-muted small mb-4"></p>
+            <div class="params">
+                <div>
+                    <label for="orderSelect">Порядок N-грам</label>
+                    <select id="orderSelect" disabled></select>
+                </div>
+                <div>
+                    <label for="kInput">Згладжування k</label>
+                    <input id="kInput" type="number" value="0.01" min="0" step="any">
+                </div>
+                <div>
+                    <label for="prefixInput">Початок слова</label>
+                    <input id="prefixInput" type="text" placeholder="необов'язково">
+                </div>
+            </div>
 
-        <!-- Генерація тексту за моделлю -->
-        <h2 class="h5">Генерація тексту</h2>
-        <div class="row g-3 align-items-end mb-3">
-            <div class="col-sm-4">
-                <label for="lengthInput" class="form-label">Кількість слів</label>
-                <input id="lengthInput" type="number" class="form-control" value="30" min="1" max="500">
+            <button id="suggestBtn" class="btn" disabled>Запропонувати</button>
+
+            <!-- Підказки: кожна є кнопкою, що додає слово до тексту -->
+            <div id="suggestions" class="suggestions"></div>
+            <p id="info" class="info"></p>
+        </section>
+
+        <!-- Блок генерації -->
+        <section class="card">
+            <h2>Генерація тексту</h2>
+            <div class="params">
+                <div>
+                    <label for="lengthInput">Кількість слів</label>
+                    <input id="lengthInput" type="number" value="30" min="1" max="500">
+                </div>
+                <div class="align-end">
+                    <button id="generateBtn" class="btn btn-secondary" disabled>Згенерувати</button>
+                </div>
             </div>
-            <div class="col-sm-4">
-                <button id="generateBtn" class="btn btn-outline-primary" disabled>Згенерувати</button>
-            </div>
-        </div>
-        <div id="generated" class="result-box p-3 rounded"></div>
+            <div id="generated" class="result-box"></div>
+        </section>
     </main>
 
     <script src="code.js"></script>
