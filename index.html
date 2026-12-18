@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автозавершення тексту | Лабораторна робота №7</title>
+    <!-- Локальний Bootstrap без залежності від зовнішніх CDN -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container py-4">
+        <h1 class="h3 mb-2">Автозавершення тексту (N-грами)</h1>
+        <p id="status" class="text-muted small mb-3">Завантаження моделі...</p>
+
+        <!-- Поле для введення тексту користувачем -->
+        <label for="textInput" class="form-label">Введіть початок фрази:</label>
+        <textarea id="textInput" rows="3" class="form-control mb-3"
+            placeholder="Наприклад: він не міг"></textarea>
+
+        <!-- Параметри моделі -->
+        <div class="row g-3 mb-3">
+            <div class="col-sm-4">
+                <label for="orderSelect" class="form-label">Порядок N-грам</label>
+                <select id="orderSelect" class="form-select" disabled></select>
+            </div>
+            <div class="col-sm-4">
+                <label for="kInput" class="form-label">Згладжування k</label>
+                <input id="kInput" type="number" class="form-control" value="0.01" min="0" step="any">
+            </div>
+            <div class="col-sm-4">
+                <label for="prefixInput" class="form-label">Початок слова (необов'язково)</label>
+                <input id="prefixInput" type="text" class="form-control">
+            </div>
+        </div>
+
+        <button id="suggestBtn" class="btn btn-primary mb-3" disabled>Запропонувати</button>
+
+        <!-- Підказки: кожна є кнопкою, що додає слово до тексту -->
+        <div id="suggestions" class="d-flex flex-wrap gap-2 mb-2"></div>
+        <p id="info" class="text-muted small mb-4"></p>
+
+        <!-- Генерація тексту за моделлю -->
+        <h2 class="h5">Генерація тексту</h2>
+        <div class="row g-3 align-items-end mb-3">
+            <div class="col-sm-4">
+                <label for="lengthInput" class="form-label">Кількість слів</label>
+                <input id="lengthInput" type="number" class="form-control" value="30" min="1" max="500">
+            </div>
+            <div class="col-sm-4">
+                <button id="generateBtn" class="btn btn-outline-primary" disabled>Згенерувати</button>
+            </div>
+        </div>
+        <div id="generated" class="result-box p-3 rounded"></div>
+    </main>
+
+    <script src="code.js"></script>
+</body>
+</html>

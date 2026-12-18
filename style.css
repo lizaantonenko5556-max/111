@@ -1,0 +1,13 @@
+/* Мінімальні стилі сторінки автозавершення (ЛР №7) */
+
+.container {
+    max-width: 720px;
+}
+
+/* Блок зі згенерованим текстом із збереженням переносів рядків */
+.result-box {
+    min-height: 3.5rem;
+    border: 1px solid #dee2e6;
+    background-color: #f8f9fa;
+    white-space: pre-wrap;
+}
